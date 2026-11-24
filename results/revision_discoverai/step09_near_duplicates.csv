@@ -1,0 +1,12 @@
+row_type,split_pair,pair_group,image_a,image_b,path_a,path_b,clean_a,clean_b,phash_a,phash_b,hamming_distance,SHA256_equal,interpretation,candidate_count,status,images_hashed,missing_images,expected_used_images,clean_images_hashed,defective_images_hashed,excluded_record,algorithm
+candidate_pair,test-val,both_defective,validation/2/img_4287,test/2/IMG_3795,/Users/ntkhanh/PycharmProjects/wood_defect_datacentric/revised/datasets_rebuilt/canonical/vnwoodknot/images/val/dead_knot/img_4287.jpg,/Users/ntkhanh/PycharmProjects/wood_defect_datacentric/revised/datasets_rebuilt/canonical/vnwoodknot/images/test/dead_knot/IMG_3795.jpg,False,False,b3f3cccd3030d331,f1d3c6cf3830d131,8,False,candidate for visual inspection; pHash similarity alone is not proof of the same board,,,,,,,,,
+summary,train-val,both_clean,,,,,,,,,,,,0,,,,,,,,
+summary,train-val,mixed_clean_defective,,,,,,,,,,,,0,,,,,,,,
+summary,train-val,both_defective,,,,,,,,,,,,0,,,,,,,,
+summary,test-train,both_clean,,,,,,,,,,,,0,,,,,,,,
+summary,test-train,mixed_clean_defective,,,,,,,,,,,,0,,,,,,,,
+summary,test-train,both_defective,,,,,,,,,,,,0,,,,,,,,
+summary,test-val,both_clean,,,,,,,,,,,,0,,,,,,,,
+summary,test-val,mixed_clean_defective,,,,,,,,,,,,0,,,,,,,,
+summary,test-val,both_defective,,,,,,,,,,,,1,,,,,,,,
+coverage,,,,,,,,,,,,,,,PASS,1514,0,1514,500,1014,train/2/img_3671,"64-bit pHash: EXIF transpose, grayscale 32x32 LANCZOS, unnormalised 2D DCT, 8x8 median including DC"

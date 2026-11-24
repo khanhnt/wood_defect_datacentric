@@ -1,0 +1,145 @@
+quantity,dataset,method,rule,value,denominator,epsilon,tie_rule,seed
+strict_silent_variant_seed_pairs,vnwoodknot,grid05,pooled,12,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,grid05,pooled,0.1785714285714286,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,grid05,pooled,0.1785714285714286,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,grid05,pooled,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,grid05,pooled,0.02666666666666667,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,grid05,pooled,2,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,grid05,pooled,0.09303153222072551,,,,
+variants_tau_le_005,vnwoodknot,grid05,pooled,2,7,0.0,,
+variants_tau_le_005,vnwoodknot,grid05,pooled,6,7,0.01,,
+variants_tau_le_005,vnwoodknot,grid05,pooled,6,7,0.02,,
+variants_tau_le_005,vnwoodknot,grid05,pooled,7,7,0.05,,
+strict_silent_variant_seed_pairs,vsb_rarefirst,grid05,pooled,14,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,grid05,pooled,0.5357142857142858,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,grid05,pooled,0.42857142857142866,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,grid05,pooled,0.09333224144829766,,,,
+strict_AP50_max,vsb_rarefirst,grid05,pooled,0.34024692051394306,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,grid05,pooled,3.6455453681826158,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,grid05,pooled,0.0050200803212851405,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,grid05,pooled,0.0853413654618474,,,,
+strict_silent_variant_seed_pairs,both,grid05,pooled,26,42,,,
+strict_silent_variant_seed_pairs,vnwoodknot,grid05,per_model,8,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,grid05,per_model,1.0,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,grid05,per_model,0.25,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,grid05,per_model,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,grid05,per_model,0.02666666666666667,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,grid05,per_model,2,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,grid05,per_model,0.09303153222072551,,,,
+variants_tau_le_005,vnwoodknot,grid05,per_model,4,7,0.0,,42
+variants_tau_le_005,vnwoodknot,grid05,per_model,4,7,0.0,,43
+variants_tau_le_005,vnwoodknot,grid05,per_model,6,7,0.0,,44
+variants_tau_le_005,vnwoodknot,grid05,per_model,4,7,0.01,,42
+variants_tau_le_005,vnwoodknot,grid05,per_model,4,7,0.01,,43
+variants_tau_le_005,vnwoodknot,grid05,per_model,6,7,0.01,,44
+variants_tau_le_005,vnwoodknot,grid05,per_model,6,7,0.02,,42
+variants_tau_le_005,vnwoodknot,grid05,per_model,7,7,0.02,,43
+variants_tau_le_005,vnwoodknot,grid05,per_model,6,7,0.02,,44
+variants_tau_le_005,vnwoodknot,grid05,per_model,7,7,0.05,,42
+variants_tau_le_005,vnwoodknot,grid05,per_model,7,7,0.05,,43
+variants_tau_le_005,vnwoodknot,grid05,per_model,7,7,0.05,,44
+strict_silent_variant_seed_pairs,vsb_rarefirst,grid05,per_model,5,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,grid05,per_model,0.0,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,grid05,per_model,0.0,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,grid05,per_model,0.22333144564107354,,,,
+strict_AP50_max,vsb_rarefirst,grid05,per_model,0.34024692051394306,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,grid05,per_model,1.5235065511588093,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,grid05,per_model,0.006024096385542169,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,grid05,per_model,0.07630522088353414,,,,
+strict_silent_variant_seed_pairs,both,grid05,per_model,13,42,,,
+strict_silent_variant_seed_pairs,vnwoodknot,grid01,pooled,10,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,grid01,pooled,0.21428571428571433,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,grid01,pooled,0.21428571428571433,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,grid01,pooled,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,grid01,pooled,0.08,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,grid01,pooled,6,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,grid01,pooled,0.16603687129882214,,,,
+variants_tau_le_005,vnwoodknot,grid01,pooled,2,7,0.0,,
+variants_tau_le_005,vnwoodknot,grid01,pooled,6,7,0.01,,
+variants_tau_le_005,vnwoodknot,grid01,pooled,6,7,0.02,,
+variants_tau_le_005,vnwoodknot,grid01,pooled,7,7,0.05,,
+strict_silent_variant_seed_pairs,vsb_rarefirst,grid01,pooled,5,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,grid01,pooled,0.39285714285714296,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,grid01,pooled,0.21428571428571433,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,grid01,pooled,0.20522542229442584,,,,
+strict_AP50_max,vsb_rarefirst,grid01,pooled,0.34024692051394306,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,grid01,pooled,1.6579179943204558,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,grid01,pooled,0.0050200803212851405,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,grid01,pooled,0.09437751004016064,,,,
+strict_silent_variant_seed_pairs,both,grid01,pooled,15,42,,,
+strict_silent_variant_seed_pairs,vnwoodknot,grid01,per_model,5,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,grid01,per_model,1.0,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,grid01,per_model,0.25,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,grid01,per_model,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,grid01,per_model,0.08,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,grid01,per_model,6,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,grid01,per_model,0.16603687129882214,,,,
+variants_tau_le_005,vnwoodknot,grid01,per_model,4,7,0.0,,42
+variants_tau_le_005,vnwoodknot,grid01,per_model,4,7,0.0,,43
+variants_tau_le_005,vnwoodknot,grid01,per_model,6,7,0.0,,44
+variants_tau_le_005,vnwoodknot,grid01,per_model,4,7,0.01,,42
+variants_tau_le_005,vnwoodknot,grid01,per_model,4,7,0.01,,43
+variants_tau_le_005,vnwoodknot,grid01,per_model,6,7,0.01,,44
+variants_tau_le_005,vnwoodknot,grid01,per_model,6,7,0.02,,42
+variants_tau_le_005,vnwoodknot,grid01,per_model,7,7,0.02,,43
+variants_tau_le_005,vnwoodknot,grid01,per_model,6,7,0.02,,44
+variants_tau_le_005,vnwoodknot,grid01,per_model,7,7,0.05,,42
+variants_tau_le_005,vnwoodknot,grid01,per_model,7,7,0.05,,43
+variants_tau_le_005,vnwoodknot,grid01,per_model,7,7,0.05,,44
+strict_silent_variant_seed_pairs,vsb_rarefirst,grid01,per_model,1,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,grid01,per_model,0.14285714285714288,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,grid01,per_model,0.3571428571428572,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,grid01,per_model,0.3088808726625527,,,,
+strict_AP50_max,vsb_rarefirst,grid01,per_model,0.37884248853127694,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,grid01,per_model,1.2265003179564187,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,grid01,per_model,0.010040160642570281,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,grid01,per_model,0.0823293172690763,,,,
+strict_silent_variant_seed_pairs,both,grid01,per_model,6,42,,,
+strict_silent_variant_seed_pairs,vnwoodknot,exact,pooled,10,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,exact,pooled,0.39285714285714296,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,exact,pooled,0.21428571428571433,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,exact,pooled,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,exact,pooled,0.16,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,exact,pooled,12,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,exact,pooled,0.26281273101790326,,,,
+variants_tau_le_005,vnwoodknot,exact,pooled,2,7,0.0,,
+variants_tau_le_005,vnwoodknot,exact,pooled,6,7,0.01,,
+variants_tau_le_005,vnwoodknot,exact,pooled,6,7,0.02,,
+variants_tau_le_005,vnwoodknot,exact,pooled,7,7,0.05,,
+strict_silent_variant_seed_pairs,vsb_rarefirst,exact,pooled,3,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,exact,pooled,0.14285714285714288,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,exact,pooled,0.25,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,exact,pooled,0.2235362172972837,,,,
+strict_AP50_max,vsb_rarefirst,exact,pooled,0.35727795033184534,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,exact,pooled,1.5983000636388902,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,exact,pooled,0.0050200803212851405,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,exact,pooled,0.09939759036144578,,,,
+strict_silent_variant_seed_pairs,both,exact,pooled,13,42,,,
+strict_silent_variant_seed_pairs,vnwoodknot,exact,per_model,5,21,,,
+spearman_strict_vs_epsilon,vnwoodknot,exact,per_model,1.0,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vnwoodknot,exact,per_model,0.4642857142857144,,0.02,"average ranks, full precision",
+nonzero_epsilon_test_FP_min,vnwoodknot,exact,per_model,0.0,,,,
+nonzero_epsilon_test_FP_max,vnwoodknot,exact,per_model,0.17333333333333334,,,,
+nonzero_epsilon_max_test_flagged,vnwoodknot,exact,per_model,13,,,,
+nonzero_epsilon_max_CP_upper,vnwoodknot,exact,per_model,0.2781487160458012,,,,
+variants_tau_le_005,vnwoodknot,exact,per_model,4,7,0.0,,42
+variants_tau_le_005,vnwoodknot,exact,per_model,4,7,0.0,,43
+variants_tau_le_005,vnwoodknot,exact,per_model,6,7,0.0,,44
+variants_tau_le_005,vnwoodknot,exact,per_model,4,7,0.01,,42
+variants_tau_le_005,vnwoodknot,exact,per_model,4,7,0.01,,43
+variants_tau_le_005,vnwoodknot,exact,per_model,6,7,0.01,,44
+variants_tau_le_005,vnwoodknot,exact,per_model,6,7,0.02,,42
+variants_tau_le_005,vnwoodknot,exact,per_model,7,7,0.02,,43
+variants_tau_le_005,vnwoodknot,exact,per_model,6,7,0.02,,44
+variants_tau_le_005,vnwoodknot,exact,per_model,7,7,0.05,,42
+variants_tau_le_005,vnwoodknot,exact,per_model,7,7,0.05,,43
+variants_tau_le_005,vnwoodknot,exact,per_model,7,7,0.05,,44
+strict_silent_variant_seed_pairs,vsb_rarefirst,exact,per_model,1,21,,,
+spearman_strict_vs_epsilon,vsb_rarefirst,exact,per_model,0.21428571428571433,,0.01,"average ranks, full precision",
+spearman_strict_vs_epsilon,vsb_rarefirst,exact,per_model,0.3214285714285715,,0.02,"average ranks, full precision",
+strict_AP50_min,vsb_rarefirst,exact,per_model,0.3134629189697731,,,,
+strict_AP50_max,vsb_rarefirst,exact,per_model,0.3922322327007304,,,,
+strict_AP50_max_min_ratio,vsb_rarefirst,exact,per_model,1.2512875015323677,,,,
+nonzero_epsilon_test_FP_min,vsb_rarefirst,exact,per_model,0.010040160642570281,,,,
+nonzero_epsilon_test_FP_max,vsb_rarefirst,exact,per_model,0.08333333333333333,,,,
+strict_silent_variant_seed_pairs,both,exact,per_model,6,42,,,

@@ -107,6 +107,54 @@ python scripts/package_release_archive.py \
   --output-root /path/to/release_archives
 ```
 
+## Revision analyses (Discover AI major revision)
+
+The [revision map](docs/REVISION_MAP.md) is the index for the current manuscript.
+The paper item map above describes the earlier release. The revision selects
+thresholds by exact order statistics rather than a 0.05 grid, counts VSB clean
+observations by source board, checks transfer under balanced random
+re-partitions, and estimates how the clean-set size changes held-out false-alarm
+risk. The Faster R-CNN block now uses the same exact threshold rules, with
+within-detector comparisons of its own detection metrics.
+
+The [revision report](results/revision_discoverai/REPORT.md) and its CSVs are
+ready to inspect without running anything. The
+[run inventory](docs/RUN_INVENTORY.csv) records effective settings, seed logs
+and best-checkpoint SHA-256 values for 69 runs. The
+[archive index](results/revision_discoverai/LARGE_FILES.md) identifies the two
+draw-level CSVs kept outside Git.
+
+**Rerun offline.** Use a separate checkout because these commands write into
+`results/revision_discoverai/`, including its reports and figures. Extract the
+companion Zenodo input archive at that checkout's root. It contains the G2/G3
+prediction exports, the separate deprecated G2 audit exports, and run metadata.
+It does not include model weights or dataset pixels. Rebuild the canonical
+VNWoodKnot dataset at `revised/datasets_rebuilt/canonical/vnwoodknot/` using
+[the data preparation instructions](REPRODUCE.md) and the released manifest.
+Steps 0-8 and 10-13 use saved detections; the Step 09 pHash audit and Figs. 1 and
+5 also read the original VN images. The manuscript PDF is needed for the page
+references in the generated report; it is not a metric input.
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+python analysis/revision/run_offline_revision.py --manuscript /path/to/submitted-manuscript.pdf
+python analysis/revision/step11_repartition_check.py --rng-seed 20261123
+python analysis/revision/step12_clean_set_size.py
+python analysis/revision/step13_fasterrcnn.py
+python scripts/generate_revision_figures.py
+python scripts/revision_fig1_dataset_samples.py
+python scripts/revision_fig5_img4982.py
+python scripts/revision_fig6_clean_set_size.py
+python -m pytest tests analysis/revision -q
+```
+
+Use Python 3.10 or newer with NumPy, SciPy, Pillow, Matplotlib and Poppler
+(`pdftotext`); the full test suite additionally uses PyYAML and pytest.
+On the reference Mac, Steps 0-10, 11, 12 and 13 took approximately 37, 14, 34
+and 2 seconds, respectively. Rendering all eight publication figures took
+about 18 seconds. These times exclude data download and materialization.
+No GPU, training, inference or bootstrap is required.
+
 ## Citation
 
 Citation metadata and the current manuscript status are in [`CITATION.cff`](CITATION.cff). The manuscript has been submitted to *Discover Artificial Intelligence*.

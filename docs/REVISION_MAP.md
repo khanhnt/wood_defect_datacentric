@@ -1,0 +1,67 @@
+# Discover AI revision: manuscript-to-artifact map
+
+This map uses the major revision's numbering. The older numbering still appears
+in `results/revision_discoverai/REPORT.md` and in the original paper item map.
+All step CSVs below are in [results/revision_discoverai](../results/revision_discoverai/).
+The eight publication PDFs are in its [figures_v2](../results/revision_discoverai/figures_v2/)
+directory. The [run inventory](RUN_INVENTORY.csv) maps the run IDs to effective
+configs, seed logs, epoch histories and checkpoint digests.
+
+| Revised manuscript item | Entry point | Source and selection |
+|---|---|---|
+| Fig. 1: VNWoodKnot examples | `scripts/revision_fig1_dataset_samples.py` | Canonical VNWoodKnot `images/test/` and `labels/test/` under `revised/datasets_rebuilt/canonical/vnwoodknot/`; the six image stems are in `PANELS`. Output: `fig1_dataset_samples.pdf`. |
+| Fig. 2: detection versus threshold | `scripts/generate_revision_figures.py` | G2 canonical VN test exports, all seven variants and seeds 42/43/44. The 0.01-spaced curve is descriptive, not the exact threshold rule. Output: `fig2_detection_vs_threshold.pdf`. |
+| Fig. 3: clean-score CDF and detection reliability | `scripts/generate_revision_figures.py` | Same G2 VN test exports; clean image maxima for the CDF, detections from labelled defective test images for reliability. Output: `fig3_clean_cdf_reliability.pdf`. |
+| Fig. 4: clean images flagged versus threshold | `scripts/generate_revision_figures.py` | Same G2 VN test exports, knot-free images only. The zero-count upper interval is for 75 images per seed. Output: `fig4_clean_flagged_vs_threshold.pdf`. |
+| Fig. 5: `img_4982` | `scripts/revision_fig5_img4982.py` | Canonical test image `images/test/knot_free/img_4982.jpg` (original `test/0/img_4982.jpg`) and G2 VN test exports. Display cutoff 0.05, independent of the selected exact thresholds. Output: `fig5_scenario_img4982.pdf`. |
+| Fig. 6: clean-set size | `analysis/revision/step12_clean_set_size.py`; plot with `scripts/revision_fig6_clean_set_size.py` | `step12_figure_ready.csv`: VSB, `scope=all_pairs`, per-model threshold, 2,000 balanced source re-partitions, selection subsamples and full 996-board holdouts. Distinguishes observed batch tail, beta-binomial prediction and latent-risk tail. Output: `fig6_clean_set_size.pdf`. |
+| Fig. B1: retained recall and selected points | `scripts/generate_revision_figures.py` | G2 VN test exports and `step02_thresholds.csv`: VN, exact pooled, epsilon=0. Output: `figB1_operational_selection.pdf`. |
+| Fig. B2: convergence | `scripts/generate_revision_figures.py` | G2 primary `multiseed/{dataset}/per_seed/runs/{variant}_seed{seed}/ultralytics/train/results.csv`, validation mAP50 averaged over the three seeds. Output: `figB2_convergence.pdf`. |
+| Table 1: dataset composition | `analysis/revision/run_offline_revision.py`, Step 05 | `step05_counts_confusion.csv`: `row_type=split_counts`; VN manifest and used training rows, VSB rare-first manifest rows, and VSB strict-clean val/test rows. Empty-label rare-first tiles are not strict-clean boards. |
+| Table 7: strict pooled operating points | `analysis/revision/run_offline_revision.py`, Step 02 | `step02_thresholds.csv`: both datasets, `method=exact, rule=pooled, epsilon=0`; three-seed means and sample SD, VSB clean unit = source board. |
+| Table 8: sensitivity | `analysis/revision/run_offline_revision.py`, Step 02; `analysis/revision/step11_repartition_check.py` (rank audit) | `step02_thresholds.csv`: exact pooled at epsilon=0.01/0.02/0.05. `step03_exact_permutation_pvalues.csv`: pooled exact Spearman contrasts over unrounded variant-level mean retained AP50. |
+| Table 9: theory versus re-partition | `analysis/revision/step11_repartition_check.py`; `analysis/revision/step13_fasterrcnn.py` | `step11_repartition_summary.csv` and `step13_repartition_summary.csv`: epsilon=0, per-model and pooled pair aggregates, and pooled any-seed envelopes. Keep the pooled pair bounds distinct from the per-model/envelope references. |
+| Table 10: augmentation and validation protocol | `analysis/revision/run_offline_revision.py`, Step 08; `scripts/compare_deprecated_checkpoints.py` | `step08_deprecated.csv`: exact pooled, epsilon=0, A1/A2/P4+A4, primary minus deprecated; `results/tables/yolov8s/deprecated_vs_corrected_summary.csv`: `split=test` for the standard mAP50 deltas. |
+| Table B1: per-model strict selection | `analysis/revision/run_offline_revision.py`, Step 02 | `step02_thresholds.csv`: VN, `method=exact, rule=per_model, epsilon=0`; seed order 42/43/44. |
+| Table B2: per-seed held-out flag counts | `analysis/revision/run_offline_revision.py`, Step 02 | `step02_thresholds.csv`: VN, exact pooled, epsilon=0.01/0.02/0.05, `test_flagged` out of 75 per seed. |
+| Table B3: strict Faster R-CNN operating points | `analysis/revision/step13_fasterrcnn.py` | `step13_operating.csv`: `row_type=per_seed, method=exact, epsilon=0`, pooled and per-model, Baseline/A1/A2. Compare AP within detector. |
+| Table C1: per-class GT box counts | `analysis/revision/run_offline_revision.py`, Step 05 | `step05_counts_confusion.csv`: `row_type=class_counts`; VSB manifest rows; VN manifest val/test and `scope=used_training` for train. |
+| Table C2: image/board-level confusion | `analysis/revision/run_offline_revision.py`, Steps 02 and 05 | `step05_counts_confusion.csv`: `row_type=confusion_sum_over_seeds`, VN `all_canonical_test_images`, VSB `strict_clean_test_sources`, epsilon=0/0.01. Thresholds from `step02_thresholds.csv`. Seed sums are repeated evaluations of the same units, not independent samples. |
+| Table D1: VSB P2 retained metrics by class | `analysis/revision/run_offline_revision.py`, Steps 01 and 02 | `step01_metric_definitions.csv`: VSB, P2, exact pooled, epsilon=0; `row_type=class` for class rows and `row_type=run` for micro recall and macro AP/recall. Average over seeds 42/43/44. |
+| Section 4.7: Corollary 1 sample sizes | `analysis/revision/step12_clean_set_size.py` | `step12_pac_sample_sizes.csv`: strict k=1, delta=0.05, alpha=0.01/0.02/0.05. Latent: 299/149/59. Finite-batch: 347/160/60 (m=996) and 1425/259/82 (m=75). `step14_checks.md` independently audits the formulas. |
+| Section 5.3: strict instability, transfer and sizing | `analysis/revision/run_offline_revision.py`, Steps 02/03; `analysis/revision/step11_repartition_check.py`; `analysis/revision/step12_clean_set_size.py`; `analysis/revision/step13_fasterrcnn.py` | `step02_thresholds.csv` for strict scores, held-out counts and operating metrics; G2 VN validation exports for the identified P4+A4/P1 binding image; `step11_repartition_summary.csv` and `step13_repartition_summary.csv` for silence, actual-split percentiles and dependence diagnostics; `step12_figure_ready.csv` and `step12_pac_sample_sizes.csv` for sizing. The archived Step 07 draw CSV is the fixed-half sensitivity audit, not the source for revised Fig. 6. |
+
+G2 and G3 are the frozen primary YOLOv8s and Faster R-CNN generations,
+respectively. G2 also carries a separate deprecated checkpoint-audit namespace.
+See [the detailed report](../results/revision_discoverai/REPORT.md) and
+[the manuscript reconciliation](../results/revision_discoverai/step16_ledger.md)
+for migration from the old 0.05-grid results to exact thresholds.
+
+## Release verification
+
+The offline workflow was rerun in a separate directory. Every regenerated
+step CSV matched its frozen counterpart byte for byte except
+`step10_fasterrcnn.csv`: that historical file recorded the then-missing G3
+exports. The rerun has those exports and produces metric rows. `step13_*.csv`
+is the authoritative revised Faster R-CNN result and reproduced byte for byte.
+
+All eight publication figures were regenerated in a separate directory. All
+eight match the frozen PDFs pixel for pixel when rendered with Poppler at
+144 dpi, but none has the same PDF bytes. The frozen files use Matplotlib
+3.10.9; the verification used 3.10.6. The producer and creation-date metadata
+differ. Fig. 1 and Fig. 5 also have different sizes (2,374,107 vs 2,258,378 bytes
+and 178,303 vs 171,128 bytes, respectively); the other six differ by 6 bytes
+each. The committed PDFs are the original frozen files, not the regenerated
+copies.
+
+For R1.8, the inventory covers 42 primary YOLOv8s runs (train-only
+augmentation policy), 18 deprecated YOLOv8s runs (train+validation policy)
+and 9 Faster R-CNN runs. All 69 have effective settings, a training log
+and a recorded best-checkpoint digest. All 60 YOLOv8s runs also have their
+original 50-row epoch CSV, and their local checkpoint bytes were verified.
+For Faster R-CNN, the stored config hash matches the reconstructed config in
+each case, and the restored 50-epoch logs substitute for the nine unavailable
+original epoch CSVs. G3 checkpoint digests were checked against the frozen
+manifest and both registries, not against a local copy of the weights.
+The inventory's `zenodo` value denotes the prepared local deposit bundle,
+not a published record.

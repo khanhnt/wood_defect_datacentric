@@ -61,6 +61,24 @@ Thumbs.db
 !/results/_deprecated/superseded_tables/
 !/results/_deprecated/superseded_tables/**
 /results [0-9]*/
+/results 2/
+/results 3/
+/untitled folder/
+!/results/revision_discoverai/
+/results/revision_discoverai/*
+!/results/revision_discoverai/README.md
+!/results/revision_discoverai/REPORT.md
+!/results/revision_discoverai/LARGE_FILES.md
+!/results/revision_discoverai/step*_checks.md
+!/results/revision_discoverai/step16_ledger.md
+!/results/revision_discoverai/step*.csv
+!/results/revision_discoverai/step12_clean_set_size.pdf
+/results/revision_discoverai/step07_independent_batch.csv
+/results/revision_discoverai/step11_repartition_draws.csv
+/results/revision_discoverai/_stage_tmp/
+!/results/revision_discoverai/figures_v2/
+/results/revision_discoverai/figures_v2/*
+!/results/revision_discoverai/figures_v2/*.pdf
 /*vised/
 /rebuilt/
 /figures_new/
@@ -88,6 +106,7 @@ export_test_best_v2.py
 *.mlpackage
 
 # Archives and transfer bundles
+/release/
 *.zip
 *.tar
 *.tar.gz

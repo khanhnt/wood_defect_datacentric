@@ -1,0 +1,263 @@
+row_type,dataset,split,scope,images_or_tiles,source_images,defective_images_or_tiles,empty_images_or_tiles,defective_sources,GT_boxes,class,variant,seed,epsilon,threshold,definition,TP,FN,FP,TN
+split_counts,vnwoodknot,train,manifest,1060,1060,710,350,710,715,,,,,,,,,,
+class_counts,vnwoodknot,train,manifest,1060,1060,710,350,710,363,live_knot,,,,,,,,,
+class_counts,vnwoodknot,train,manifest,1060,1060,710,350,710,352,dead_knot,,,,,,,,,
+split_counts,vnwoodknot,train,used_training,1059,1059,709,350,709,714,,,,,,,,,,
+class_counts,vnwoodknot,train,used_training,1059,1059,709,350,709,363,live_knot,,,,,,,,,
+class_counts,vnwoodknot,train,used_training,1059,1059,709,350,709,351,dead_knot,,,,,,,,,
+split_counts,vnwoodknot,val,manifest,226,226,151,75,151,151,,,,,,,,,,
+class_counts,vnwoodknot,val,manifest,226,226,151,75,151,77,live_knot,,,,,,,,,
+class_counts,vnwoodknot,val,manifest,226,226,151,75,151,74,dead_knot,,,,,,,,,
+split_counts,vnwoodknot,test,manifest,229,229,154,75,154,155,,,,,,,,,,
+class_counts,vnwoodknot,test,manifest,229,229,154,75,154,79,live_knot,,,,,,,,,
+class_counts,vnwoodknot,test,manifest,229,229,154,75,154,76,dead_knot,,,,,,,,,
+split_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,9346,,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,2448,live_knot,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,1913,dead_knot,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,813,resin,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,890,knot_with_crack,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,1879,crack,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,992,marrow,,,,,,,,,
+class_counts,vsb_rarefirst,train,manifest,7679,2880,5382,2297,2880,411,knot_missing,,,,,,,,,
+split_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,1146,,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,339,live_knot,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,237,dead_knot,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,76,resin,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,131,knot_with_crack,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,188,crack,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,123,marrow,,,,,,,,,
+class_counts,vsb_rarefirst,val,manifest,977,360,701,276,360,52,knot_missing,,,,,,,,,
+split_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,1173,,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,298,live_knot,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,271,dead_knot,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,101,resin,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,128,knot_with_crack,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,217,crack,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,118,marrow,,,,,,,,,
+class_counts,vsb_rarefirst,test,manifest,972,360,696,276,360,40,knot_missing,,,,,,,,,
+split_counts,vsb_strict_clean,val,strict_clean_only,2988,996,0,2988,0,0,,,,,,,,,,
+split_counts,vsb_strict_clean,test,strict_clean_only,2988,996,0,2988,0,0,,,,,,,,,,
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,42,0.0,0.06816092878580093,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",151,3,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,43,0.0,0.06816092878580093,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,44,0.0,0.06816092878580093,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,42,0.01,0.027152223512530327,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,43,0.01,0.027152223512530327,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,44,0.01,0.027152223512530327,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,42,0.0,0.0846613273024559,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,43,0.0,0.0846613273024559,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",149,5,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,44,0.0,0.0846613273024559,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,42,0.01,0.015256105922162533,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,43,0.01,0.015256105922162533,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,44,0.01,0.015256105922162533,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,42,0.0,0.14339317381381989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",149,5,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,43,0.0,0.14339317381381989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",148,6,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,44,0.0,0.14339317381381989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",150,4,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,42,0.01,0.012273114174604416,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,43,0.01,0.012273114174604416,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,44,0.01,0.012273114174604416,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,5,70
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,42,0.0,0.03645193576812744,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,43,0.0,0.03645193576812744,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,44,0.0,0.03645193576812744,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,42,0.01,0.02737378515303135,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,43,0.01,0.02737378515303135,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,44,0.01,0.02737378515303135,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,2,73
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,42,0.0,0.20570838451385498,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,43,0.0,0.20570838451385498,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",150,4,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,44,0.0,0.20570838451385498,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",150,4,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,42,0.01,0.09625221788883209,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,43,0.01,0.09625221788883209,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,44,0.01,0.09625221788883209,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",151,3,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,42,0.0,0.011904013343155384,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,43,0.0,0.011904013343155384,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",151,3,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,44,0.0,0.011904013343155384,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,42,0.01,0.010300973430275917,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,43,0.01,0.010300973430275917,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",152,2,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,44,0.01,0.010300973430275917,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",154,0,3,72
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,42,0.0,0.6696609258651733,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",68,86,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,43,0.0,0.6696609258651733,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",53,101,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,44,0.0,0.6696609258651733,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",48,106,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,42,0.01,0.046850573271512985,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,1,74
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,43,0.01,0.046850573271512985,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,0,75
+confusion,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,44,0.01,0.046850573271512985,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",153,1,0,75
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,42,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",224,472,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,42,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",224,472,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,42,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,0,996
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,43,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",243,453,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,43,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",243,453,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,43,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,0,996
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,44,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",218,478,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,44,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",218,478,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,44,0.0,0.801190972328186,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,42,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",517,179,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,42,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",517,179,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,42,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,20,976
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,43,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",540,156,2,274
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,43,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",540,156,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,43,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,34,962
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,44,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",529,167,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,44,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",529,167,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,44,0.01,0.6336063742637634,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,24,972
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,42,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",308,388,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,42,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",308,388,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,42,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,2,994
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,43,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",321,375,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,43,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",321,375,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,43,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,44,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",288,408,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,44,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",288,408,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,44,0.0,0.7758553624153137,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,42,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",530,166,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,42,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",530,166,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,42,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,23,973
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,43,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",552,144,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,43,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",552,144,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,43,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,27,969
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,44,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",527,169,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,44,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",527,169,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,44,0.01,0.645932674407959,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,16,980
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,42,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",306,390,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,42,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",306,390,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,42,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,43,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",376,320,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,43,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",376,320,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,43,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,5,991
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,44,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",353,343,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,44,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",353,343,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,44,0.0,0.743589460849762,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,5,991
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,42,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",476,220,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,42,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",476,220,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,42,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,13,983
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,43,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",527,169,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,43,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",527,169,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,43,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,30,966
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,44,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",513,183,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,44,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",513,183,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,44,0.01,0.6489966511726379,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,23,973
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,42,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",344,352,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,42,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",344,352,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,42,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,43,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",305,391,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,43,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",305,391,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,43,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,44,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",305,391,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,44,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",305,391,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,44,0.0,0.7714301347732544,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,3,993
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,42,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",540,156,2,274
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,42,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",540,156,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,42,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,26,970
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,43,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",502,194,2,274
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,43,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",502,194,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,43,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,14,982
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,44,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",523,173,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,44,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",523,173,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,44,0.01,0.6398664712905884,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,25,971
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,42,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",177,519,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,42,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",177,519,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,42,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,0,996
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,43,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",355,341,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,43,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",355,341,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,43,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,2,994
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,44,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",304,392,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,44,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",304,392,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,44,0.0,0.7844529151916504,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,3,993
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,42,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",384,312,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,42,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",384,312,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,42,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,5,991
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,43,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",503,193,3,273
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,43,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",503,193,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,43,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,13,983
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,44,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",475,221,2,274
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,44,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",475,221,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,44,0.01,0.6929629445075989,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,24,972
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,42,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",319,377,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,42,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",319,377,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,42,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,3,993
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,43,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",323,373,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,43,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",323,373,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,43,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,2,994
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,44,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",241,455,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,44,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",241,455,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,44,0.0,0.7652139067649841,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,42,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",526,170,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,42,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",526,170,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,42,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,26,970
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,43,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",539,157,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,43,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",539,157,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,43,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,31,965
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,44,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",468,228,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,44,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",468,228,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,44,0.01,0.6325490474700928,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,15,981
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,42,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",323,373,0,276
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,42,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",323,373,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,42,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,3,993
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,43,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",225,471,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,43,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",225,471,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,43,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,44,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",247,449,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,44,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",247,449,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,44,0.0,0.7794034481048584,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,1,995
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,42,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",502,194,1,275
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,42,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",502,194,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,42,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,31,965
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,43,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",411,285,4,272
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,43,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",411,285,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,43,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,11,985
+confusion,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,44,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",437,259,5,271
+confusion,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,44,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",437,259,0,0
+confusion,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,44,0.01,0.6925330758094788,"binary defect presence; predicted positive iff any retained detection, not IoU correctness",0,0,10,986
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,sum_42_43_44,0.0,0.06816092878580093,repeated evaluations of the same test units; not independent observations,455,7,4,221
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,baseline,sum_42_43_44,0.01,0.027152223512530327,repeated evaluations of the same test units; not independent observations,459,3,6,219
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,sum_42_43_44,0.0,0.0846613273024559,repeated evaluations of the same test units; not independent observations,453,9,3,222
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p1_clahe,sum_42_43_44,0.01,0.015256105922162533,repeated evaluations of the same test units; not independent observations,459,3,9,216
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,sum_42_43_44,0.0,0.14339317381381989,repeated evaluations of the same test units; not independent observations,447,15,0,225
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p2_illumination,sum_42_43_44,0.01,0.012273114174604416,repeated evaluations of the same test units; not independent observations,458,4,8,217
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,sum_42_43_44,0.0,0.03645193576812744,repeated evaluations of the same test units; not independent observations,460,2,4,221
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p3_unsharp,sum_42_43_44,0.01,0.02737378515303135,repeated evaluations of the same test units; not independent observations,460,2,5,220
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,sum_42_43_44,0.0,0.20570838451385498,repeated evaluations of the same test units; not independent observations,452,10,1,224
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,a1_crop,sum_42_43_44,0.01,0.09625221788883209,repeated evaluations of the same test units; not independent observations,455,7,1,224
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,sum_42_43_44,0.0,0.011904013343155384,repeated evaluations of the same test units; not independent observations,458,4,9,216
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,a2_colorjitter,sum_42_43_44,0.01,0.010300973430275917,repeated evaluations of the same test units; not independent observations,460,2,9,216
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,sum_42_43_44,0.0,0.6696609258651733,repeated evaluations of the same test units; not independent observations,169,293,0,225
+confusion_sum_over_seeds,vnwoodknot,,all_canonical_test_images,,,,,,,,p4_a4_combined,sum_42_43_44,0.01,0.046850573271512985,repeated evaluations of the same test units; not independent observations,459,3,1,224
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,sum_42_43_44,0.0,0.801190972328186,repeated evaluations of the same test units; not independent observations,685,1403,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,sum_42_43_44,0.0,0.801190972328186,repeated evaluations of the same test units; not independent observations,685,1403,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,sum_42_43_44,0.0,0.801190972328186,repeated evaluations of the same test units; not independent observations,0,0,1,2987
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,baseline,sum_42_43_44,0.01,0.6336063742637634,repeated evaluations of the same test units; not independent observations,1586,502,2,826
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,baseline,sum_42_43_44,0.01,0.6336063742637634,repeated evaluations of the same test units; not independent observations,1586,502,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,baseline,sum_42_43_44,0.01,0.6336063742637634,repeated evaluations of the same test units; not independent observations,0,0,78,2910
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,sum_42_43_44,0.0,0.7758553624153137,repeated evaluations of the same test units; not independent observations,917,1171,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,sum_42_43_44,0.0,0.7758553624153137,repeated evaluations of the same test units; not independent observations,917,1171,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,sum_42_43_44,0.0,0.7758553624153137,repeated evaluations of the same test units; not independent observations,0,0,4,2984
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p1_clahe,sum_42_43_44,0.01,0.645932674407959,repeated evaluations of the same test units; not independent observations,1609,479,2,826
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p1_clahe,sum_42_43_44,0.01,0.645932674407959,repeated evaluations of the same test units; not independent observations,1609,479,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p1_clahe,sum_42_43_44,0.01,0.645932674407959,repeated evaluations of the same test units; not independent observations,0,0,66,2922
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,sum_42_43_44,0.0,0.743589460849762,repeated evaluations of the same test units; not independent observations,1035,1053,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,sum_42_43_44,0.0,0.743589460849762,repeated evaluations of the same test units; not independent observations,1035,1053,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,sum_42_43_44,0.0,0.743589460849762,repeated evaluations of the same test units; not independent observations,0,0,11,2977
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p2_illumination,sum_42_43_44,0.01,0.6489966511726379,repeated evaluations of the same test units; not independent observations,1516,572,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p2_illumination,sum_42_43_44,0.01,0.6489966511726379,repeated evaluations of the same test units; not independent observations,1516,572,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p2_illumination,sum_42_43_44,0.01,0.6489966511726379,repeated evaluations of the same test units; not independent observations,0,0,66,2922
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,sum_42_43_44,0.0,0.7714301347732544,repeated evaluations of the same test units; not independent observations,954,1134,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,sum_42_43_44,0.0,0.7714301347732544,repeated evaluations of the same test units; not independent observations,954,1134,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,sum_42_43_44,0.0,0.7714301347732544,repeated evaluations of the same test units; not independent observations,0,0,5,2983
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p3_unsharp,sum_42_43_44,0.01,0.6398664712905884,repeated evaluations of the same test units; not independent observations,1565,523,5,823
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p3_unsharp,sum_42_43_44,0.01,0.6398664712905884,repeated evaluations of the same test units; not independent observations,1565,523,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p3_unsharp,sum_42_43_44,0.01,0.6398664712905884,repeated evaluations of the same test units; not independent observations,0,0,65,2923
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,sum_42_43_44,0.0,0.7844529151916504,repeated evaluations of the same test units; not independent observations,836,1252,1,827
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,sum_42_43_44,0.0,0.7844529151916504,repeated evaluations of the same test units; not independent observations,836,1252,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,sum_42_43_44,0.0,0.7844529151916504,repeated evaluations of the same test units; not independent observations,0,0,5,2983
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a1_crop,sum_42_43_44,0.01,0.6929629445075989,repeated evaluations of the same test units; not independent observations,1362,726,6,822
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a1_crop,sum_42_43_44,0.01,0.6929629445075989,repeated evaluations of the same test units; not independent observations,1362,726,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a1_crop,sum_42_43_44,0.01,0.6929629445075989,repeated evaluations of the same test units; not independent observations,0,0,42,2946
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,sum_42_43_44,0.0,0.7652139067649841,repeated evaluations of the same test units; not independent observations,883,1205,0,828
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,sum_42_43_44,0.0,0.7652139067649841,repeated evaluations of the same test units; not independent observations,883,1205,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,sum_42_43_44,0.0,0.7652139067649841,repeated evaluations of the same test units; not independent observations,0,0,6,2982
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,a2_colorjitter,sum_42_43_44,0.01,0.6325490474700928,repeated evaluations of the same test units; not independent observations,1533,555,2,826
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,a2_colorjitter,sum_42_43_44,0.01,0.6325490474700928,repeated evaluations of the same test units; not independent observations,1533,555,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,a2_colorjitter,sum_42_43_44,0.01,0.6325490474700928,repeated evaluations of the same test units; not independent observations,0,0,72,2916
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,sum_42_43_44,0.0,0.7794034481048584,repeated evaluations of the same test units; not independent observations,795,1293,2,826
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,sum_42_43_44,0.0,0.7794034481048584,repeated evaluations of the same test units; not independent observations,795,1293,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,sum_42_43_44,0.0,0.7794034481048584,repeated evaluations of the same test units; not independent observations,0,0,5,2983
+confusion_sum_over_seeds,vsb_rarefirst,,all_rarefirst_test_tiles_NOT_strict_clean,,,,,,,,p4_a4_combined,sum_42_43_44,0.01,0.6925330758094788,repeated evaluations of the same test units; not independent observations,1350,738,10,818
+confusion_sum_over_seeds,vsb_rarefirst,,defective_rarefirst_test_tiles_only,,,,,,,,p4_a4_combined,sum_42_43_44,0.01,0.6925330758094788,repeated evaluations of the same test units; not independent observations,1350,738,0,0
+confusion_sum_over_seeds,vsb_rarefirst,,strict_clean_test_sources,,,,,,,,p4_a4_combined,sum_42_43_44,0.01,0.6925330758094788,repeated evaluations of the same test units; not independent observations,0,0,52,2936
