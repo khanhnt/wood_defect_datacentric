@@ -45,6 +45,13 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def public_path(path: Path) -> str:
+    try:
+        return path.absolute().relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
 def read_csv(path: Path) -> list[dict]:
     INPUT_HASHES[path.resolve()] = sha256(path)
     with path.open(newline="", encoding="utf-8") as f:
@@ -662,7 +669,8 @@ def step9() -> list[dict]:
             group = "both_clean" if a["clean"] and b["clean"] else "mixed_clean_defective" if a["clean"] != b["clean"] else "both_defective"
             counts[pair, group] += 1
             rows.append({"row_type": "candidate_pair", "split_pair": pair, "pair_group": group,
-                         "image_a": a["id"], "image_b": b["id"], "path_a": str(a["path"]), "path_b": str(b["path"]),
+                         "image_a": a["id"], "image_b": b["id"],
+                         "path_a": public_path(a["path"]), "path_b": public_path(b["path"]),
                          "clean_a": a["clean"], "clean_b": b["clean"], "phash_a": f"{a['hash']:016x}",
                          "phash_b": f"{b['hash']:016x}", "hamming_distance": distance,
                          "SHA256_equal": digests[a["path"]] == digests[b["path"]],
@@ -684,7 +692,7 @@ def step10(g3: Path) -> list[dict]:
                 for split in ("val", "test") for v in ("baseline", "a1_crop", "a2_colorjitter") for s in SEEDS]
     missing = [p for p in expected if not p.is_file()]
     if missing:
-        return [{"status": "not run: artifacts missing", "missing_path": str(p)} for p in missing]
+        return [{"status": "not run: artifacts missing", "missing_path": public_path(p)} for p in missing]
     from scripts import threshold_analysis as ta
     output = []
     for v in ("baseline", "a1_crop", "a2_colorjitter"):
@@ -739,10 +747,10 @@ def report(frozen: Frozen, tables: dict, steps7: list[dict], manuscript: Path) -
     pages = text.split("\f")
     locate = lambda phrase: ", ".join(str(i+1) for i, p in enumerate(pages) if phrase in p) or "not located"
     lines = ["# Offline revision analysis", "", "## Scope and regression", "",
-             f"Source manuscript: `{manuscript}` (SHA-256 `{INPUT_HASHES[manuscript.resolve()]}`).",
-             f"Frozen generation: `{frozen.root}`. No training, inference, or source-result modification.",
+             f"Source manuscript: `{manuscript.name}` (SHA-256 `{INPUT_HASHES[manuscript.resolve()]}`).",
+             f"Frozen generation: `{public_path(frozen.root)}`. The analysis uses saved detections.",
              "Step 0 passed all reference checks. New per-class accounting uses the imported AP estimator and is validated against the imported full evaluator over all 19 original grid thresholds, every primary/deprecated canonical val/test export.",
-             "The old Table 8 caption correlations reproduce when ranks are formed from the printed three-decimal AP values. In particular, the VSB .01 A1/P4 tie is created by rounding (rho .018); the unrounded old correlation is .035714. All NEW rank correlations use unrounded AP, with average ranks only for genuine ties.",
+             "The old Table 8 caption correlations reproduce when ranks are formed from the printed three-decimal AP values. The VSB .01 A1/P4 tie is created by rounding (rho .018); the unrounded old correlation is .035714. The exact-threshold correlations use unrounded AP and average ranks for ties.",
              "The following replacement convention is pooled exact source/image-level selection. Grid01, original-grid05, and per-model results are explicitly separate in the CSVs.",
              "", "## Table 7: all pooled strict cells (old grid05 -> exact)", "",
              f"Manuscript Table 7: PDF page(s) {locate('Table 7 Operational')}; source: `step02_thresholds.csv`.",
@@ -863,10 +871,10 @@ def report(frozen: Frozen, tables: dict, steps7: list[dict], manuscript: Path) -
     pairs=[r for r in tables[9] if r["row_type"]=="candidate_pair"]
     lines.extend([f"VN pHash coverage: {coverage['images_hashed']}/1514 used images; {len(pairs)} cross-split candidates at Hamming<=8, including {sum(r['pair_group']=='both_clean' for r in pairs)} clean-clean pairs; byte-identical pairs: {sum(r['SHA256_equal'] for r in pairs)}. See step09. Similar wood texture can produce false candidate matches; visual/source-identity review is required before asserting physical-board leakage.",
                   "Faster R-CNN: " + ("not run: artifacts missing" if any(r.get('status')=='not run: artifacts missing' for r in tables[10]) else "Steps 2-3 repeated using the imported Faster R-CNN retained evaluator") + ".",
-                  "The existing manuscript epoch-shift and clean-image-ablation claims are outside this requested threshold analysis and were NOT silently certified or repaired by it.",
+                  "This threshold analysis does not assess checkpoint-epoch shifts or clean-image ablation.",
                   "", "## Reproduction", "",
                   "`PYTHONDONTWRITEBYTECODE=1 python analysis/revision/run_offline_revision.py --manuscript /path/to/Negative_Aware_DAI.pdf`",
-                  f"Runtime: Python {platform.python_version()}, NumPy {np.__version__}, SciPy {scipy.__version__}; actual audit interpreter: `{sys.executable}`.",
+                  f"Runtime: Python {platform.python_version()}, NumPy {np.__version__}, SciPy {scipy.__version__}.",
                   "Imported source: analysis.analyze_generation.evaluate_detection_payload / compute_ap_ultralytics_8460; analysis.offline_audit_analysis.unit_maxima; optional scripts.threshold_analysis.evaluate_prediction_set for Faster R-CNN. No bootstrap computation is called.",
                   "", "## Input integrity", "", f"{len(INPUT_HASHES)} source files hashed before use and rechecked after computation; all unchanged."])
     for path, digest in INPUT_HASHES.items():
@@ -878,11 +886,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generation-root", type=Path, default=ROOT / "revised/generations/access_r1_g2")
     parser.add_argument("--fasterrcnn-root", type=Path, default=ROOT / "revised/generations/access_r1_g3_fasterrcnn")
-    parser.add_argument("--manuscript", type=Path, default=Path.home() / "Downloads/Negative_Aware_DAI.pdf")
+    parser.add_argument("--manuscript", type=Path, required=True, help="PDF used for page references in the report")
     parser.add_argument("--subsample-draws", type=int, default=200)
     args = parser.parse_args()
     if args.subsample_draws != 200:
-        raise SystemExit("This analysis fixes 200 draws to preserve the requested protocol and original RNG stream")
+        raise SystemExit("The published subsampling protocol uses exactly 200 draws")
+    if not args.manuscript.is_file():
+        parser.error(f"manuscript PDF not found: {args.manuscript}")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for path in (Path(__file__), Path(core.__file__), Path(legacy.__file__)):
         INPUT_HASHES[path.resolve()] = sha256(path)
@@ -931,8 +941,8 @@ def main() -> None:
     readme = ["# Offline revision outputs", "", "Generated only from saved detections, manifests and existing VN image pixels. No training or inference.", ""]
     readme.extend(f"- `{name}`: {description}" for name, description in descriptions.items())
     readme.extend(["", "`REPORT.md` maps original manuscript claims to replacement values and describes assumptions and limitations.",
-                   "Run: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/run_offline_revision.py --manuscript /Users/ntkhanh/Downloads/Negative_Aware_DAI.pdf`. Portable requirements: Python >=3.10, NumPy, SciPy, Pillow and the pdftotext executable. No torch/GPU dependency is used in Steps 0-9.",
-                   "Tests: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 -m unittest analysis.revision.test_offline_revision -v`.",
+                   "Reproduce: `python analysis/revision/run_offline_revision.py --manuscript /path/to/manuscript.pdf`. Use Python 3.10 or newer, NumPy, SciPy, Pillow, and Poppler (pdftotext).",
+                   "Tests: `python -m unittest analysis.revision.test_offline_revision -v`.",
                    "All confidence intervals are two-sided 95% Clopper-Pearson. Across-seed SD is descriptive run variation, not a binomial CI. Step07 95% ranges are subsampling percentiles, not bootstrap or confidence intervals.",
                    "Exact thresholds use float32 nextafter above the (K+1)-th largest max. A threshold below the available export floor is displayed as <=0.001 (export floor), evaluated at 0.001, and marked censored. A zero image score means no detection at/above the export floor, not proven zero underlying model confidence.",
                    "VSB clean units are source IDs from vsb_strict_clean only. All three tiles of each source stay together. No rare-first empty tile is used as a strict-clean unit.",

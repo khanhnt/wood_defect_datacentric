@@ -342,7 +342,7 @@ def verify_original_split(rows: list[dict], protected: dict) -> None:
 def report_section(rows: list[dict], permutations: list[dict], seed: int, protected_count: int) -> str:
     lines = ["## Step 11 - Balanced re-partition check and exact rank permutations", "",
              f"RNG seed: **{seed}**. Each dataset receives **2,000** random equal-size partitions using NumPy PCG64 in fixed order VSB then VN. One partition is shared by all 21 variant-seed pairs and all epsilons/rules in each draw. No predictions are regenerated.",
-             "VSB: 1,992 strict-clean source IDs, n=m=996. VN: 150 clean image IDs, n=m=75. Scores are imported per-unit maxima, with VSB's three tiles grouped before partitioning. The actual manuscript partition is re-scored using the SAME exact rule as the reference distribution, not compared using its old coarse-grid threshold.",
+             "VSB: 1,992 strict-clean source IDs, n=m=996. VN: 150 clean image IDs, n=m=75. Scores are imported per-unit maxima, with VSB's three tiles grouped before partitioning. The actual manuscript partition is re-scored using the same exact rule as the reference distribution, not compared using its old coarse-grid threshold.",
              "Files: `step11_repartition_summary.csv` (all model/variant/aggregate summaries), `step11_repartition_draws.csv` (32,000 dataset/rule/epsilon/draw rows with all 21 outcomes), and `step03_exact_permutation_pvalues.csv` (every Step 3 coefficient). Pair order is variants in step02 order, then seeds 42/43/44; envelope order is that seven-variant order.",
              "", "### Theory and interpretation", "",
              "For a single model with distinct scores and an uncensored exact order statistic, strict P(all m held-out units silent)=n/(n+m)=0.5 and E[test FP rate]=k/(n+1), k=floor(epsilon*n)+1. Ties and export-floor censoring are counted, not silently treated as continuous observations.",
@@ -388,7 +388,7 @@ def report_section(rows: list[dict], permutations: list[dict], seed: int, protec
     for r in permutations:
         lines.append(f"| {r['dataset']} | {r['rule']} | {r['method']} | {r['epsilon']} | {r['rho']:.9f} | {r['p_two_sided_exact']:.9f} | {r['extreme_permutations']} |")
     lines.extend(["", "### Reproduction and integrity", "",
-                  f"`PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step11_repartition_check.py --rng-seed {seed}`",
+                  f"`python analysis/revision/step11_repartition_check.py --rng-seed {seed}`",
                   "Run this after Steps 0-10; rerunning the earlier report generator replaces REPORT.md, so rerun Step 11 afterward to append this section again. Existing report content before this section is preserved byte-for-byte.",
                   f"{protected_count} input/code files were hashed before use and rechecked unchanged. No frozen export, existing Step 0-10 CSV, data, checkpoint, or provenance was modified."])
     return "\n".join(lines)
@@ -435,7 +435,7 @@ def main():
                    "- `step11_repartition_summary.csv`: per-model, per-variant envelope and aggregate outcomes, theory comparators, actual-split percentiles and simultaneous-failure frequencies.\n"
                    "- `step11_repartition_draws.csv`: all 32,000 draw/rule/epsilon rows, retaining the 21 FP counts and thresholds as JSON arrays and seven envelope counts. Unit partitions are shared across all models.\n"
                    "- `step03_exact_permutation_pvalues.csv`: all 24 Step 3 Spearman coefficients with exhaustive two-sided p-values over 5,040 index permutations, using average ranks.\n\n"
-                   f"Reproduce: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step11_repartition_check.py --rng-seed {args.rng_seed}`. There are 2,000 balanced repartitions per dataset, in VSB-then-VN order, using one PCG64 stream.\n\n"
+                   f"Reproduce: `python analysis/revision/step11_repartition_check.py --rng-seed {args.rng_seed}`. There are 2,000 balanced repartitions per dataset, in VSB-then-VN order, using one PCG64 stream.\n\n"
                    "Pooled rule means one threshold per variant shared by its three seeds, NOT one threshold shared across all 21 models. Original split percentiles use the same exact rule, not the historical 0.05 grid.\n\n"
                    "Individual-model k/(n+1) theory is not assigned to pooled pair-level rates. Strict pooled envelope outcomes have a separate valid n/(n+m) and 1/(n+1) comparison. No bootstrap is used. All intervals are Clopper-Pearson, including Monte Carlo frequency intervals.\n\n"
                    "Do not read a 21-model average as 21 independent Bernoulli trials. Percentiles are tie-aware empirical positions, not exact permutation p-values; only the rank p-values enumerate their entire null distribution.\n")

@@ -19,12 +19,17 @@ This inventory compares the accompanying manuscript's release claims with the tr
 | m. Convergence curves | `results/tables/yolov8s/robustness_audits/T4_convergence_per_seed.csv`, `T4_convergence_summary.csv`, `figures/convergence_map50.pdf` | PARTIAL | Derived per-seed curve diagnostics and the figure are tracked; raw Ultralytics `results.csv` files are in the external archive. |
 | n. VSB clean-set subsampling | `scripts/generate_manuscript_figures.py`, `figures/threshold_vs_cleanset_size.pdf`; separate fixed-N audit in `results/tables/yolov8s/robustness_audits/T5_source_subsample_*.csv` | PARTIAL | The figure code runs 200 repetitions at each of 25/50/75/150/300/600/996 sources, but its per-draw values are not exported. The tracked T5 CSVs are a different matched-N=75 analysis with 1,000 draws. Raw per-size draws are MISSING. |
 
-## Paper-Map TODO
+## Earlier artifact map
 
-- **Figure 5, single-board seed brittleness:** no dedicated released figure file was located. The underlying binding information is present in `results/tables/yolov8s/robustness_audits/T0_binding_constraints.csv`, but the paper-item map must remain `TODO` unless a distinct figure is added.
+- The current single-image example is [the img_4982 figure](../results/revision_discoverai/figures_v2/fig5_scenario_img4982.pdf).
+  The binding statistics from the earlier analysis remain in
+  `results/tables/yolov8s/robustness_audits/T0_binding_constraints.csv`.
 - **VSB threshold-vs-clean-set-size raw draws:** the plotted analysis is reproducible from the external predictions and deterministic seed in `scripts/generate_manuscript_figures.py`, but the 200 per-size draws are not stored in Git.
-- Replace `ZENODO_DOI_TBD` only after the external archive has been deposited and verified.
 
 ## External Archive Readiness
 
-The local ignored YOLOv8s generation contains the primary/deprecated checkpoints and prediction exports needed by items i-k. The local Faster R-CNN folder currently exposes lightweight provenance only, so its checkpoint/prediction payload must be restored before a complete combined archive can be built. Use `scripts/package_release_archive.py --strict` to make absence of either detector payload fatal.
+The companion offline input bundle includes both detectors' prediction
+exports and run metadata, not checkpoint binaries. See the
+[archive index](../results/revision_discoverai/LARGE_FILES.md). To package full
+training generations separately, `scripts/package_release_archive.py --strict`
+requires the checkpoint and prediction payloads for both detectors.

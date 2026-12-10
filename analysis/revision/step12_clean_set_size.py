@@ -314,7 +314,7 @@ def report_section(rows,pac,protected_count,checks_count):
                   "`step12_clean_set_size.pdf` has two panels per dataset: mean realised FP with k/(n+1), and P(realised FP>1%) with the finite-batch beta-binomial reference plus the latent PAC curve. Solid markers are empirical; dashed curves are the mean/predictive reference; dotted curves are latent PAC. Axes are logarithmic; thresholds' median and 95% ranges remain in CSV rather than being misrepresented as confidence bands.",
                   "This replaces the fixed-one-half analysis of Fig.6/Step7 for clean-set-size interpretation. It measures realised alarms on a disjoint batch for every random partition and every subset size. It supports sample-size statements only after specifying whether the target concerns the latent false-alarm probability or a noisy finite-batch rate. It does not certify a new deployment population or establish physical-board independence on VN.",
                   "", "### Reproduction and integrity", "",
-                  f"`PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step12_clean_set_size.py`",
+                  f"`python analysis/revision/step12_clean_set_size.py`",
                   f"{checks_count} protocol checks passed: partition hashes match Step11 at every draw; all full-half outcomes and thresholds match Step11 for every epsilon/model. {protected_count} input/code files were rechecked unchanged. Existing Step0-11 CSVs and all frozen data/provenance are untouched.",
                   "A separate `--figure-only` mode regenerates the PDF/preview from the new CSV without re-running calculations or appending another report section."])
     return "\n".join(lines)
@@ -358,8 +358,8 @@ def main():
                    "- `step12_protocol_checks.csv`: all 20,000 Step11 partition/full-half checks.\n"
                    "- `step12_clean_set_size.pdf`: draft vector figure, two panels per dataset; the PNG preview is for visual QA.\n\n"
                    "Partition PCG64 seed 20261123 preserves Step11 exactly. A separate subsample PCG64 stream uses seed 20261212. One subset per size/partition is shared across models and epsilons; different sizes need not be nested.\n\n"
-                   "`theory_p_exceed_alpha` concerns latent Q~Beta(k,n+1-k), equivalently the lower tail of Beta(n+1-k,k) at 1-alpha. `theory_realised_p_exceed_alpha` is the beta-binomial reference for the ACTUALLY OBSERVED finite-batch event. They must not be conflated.\n\n"
-                   "Run `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step12_clean_set_size.py` after Step11. Use `--figure-only` for plotting-only updates, or `--refresh-own-section` when updating this marked block. No training/inference. Existing report sections are preserved.\n",refresh=args.refresh_own_section)
+                   "`theory_p_exceed_alpha` concerns latent Q~Beta(k,n+1-k), equivalently the lower tail of Beta(n+1-k,k) at 1-alpha. `theory_realised_p_exceed_alpha` is the beta-binomial reference for the observed finite-batch event. They must not be conflated.\n\n"
+                   "Run `python analysis/revision/step12_clean_set_size.py` after Step11. Use `--figure-only` for plotting-only updates, or `--refresh-own-section` when updating this marked block. No training/inference. Existing report sections are preserved.\n",refresh=args.refresh_own_section)
     print(f"STEP12 COMPLETE: {len(rows)} figure rows, {len(pac)} PAC rows, {len(checks)} checks; inputs unchanged",flush=True)
 
 

@@ -1,6 +1,10 @@
 # Reproduction Map
 
-This document maps the accompanying manuscript artifacts to released files and replay commands. Commands assume the repository root as the working directory. Training is optional; the lightweight table package is sufficient to inspect every reported numerical result.
+Commands assume the repository root as the working directory. Training is optional.
+For the current exact-threshold analysis, see the [offline replay commands](README.md#replay-the-exact-threshold-analysis)
+and [manuscript-to-artifact map](docs/REVISION_MAP.md). The table layout and replay
+commands in sections 2–5 below cover standard detection metrics and the earlier
+grid-based analysis.
 
 ## 1. Verify the Release
 
@@ -61,7 +65,9 @@ This operation copies only final aggregate and audit artifacts, separates detect
 
 ## 5. Replay Analysis From Prediction Exports
 
-Large prediction JSON files are not stored in GitHub. Restore the external frozen-generation archive before running these commands.
+Large prediction JSON files are not stored in Git. Restore the companion
+input bundle before running these commands. This section replays earlier
+analyses; use the offline commands linked above for the current exact-threshold results.
 
 YOLOv8s retained metrics and negative-aware analysis:
 

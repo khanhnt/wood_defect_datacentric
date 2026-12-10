@@ -6,7 +6,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import os
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -17,6 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TABLES = PROJECT_ROOT / "results" / "tables"
 YOLO = TABLES / "yolov8s"
 FRCNN = TABLES / "fasterrcnn"
+REVISION = PROJECT_ROOT / "results" / "revision_discoverai"
 
 
 def main() -> None:
@@ -24,6 +24,7 @@ def main() -> None:
         check_required_artifacts(),
         check_cardinalities(),
         check_paper_values(),
+        check_exact_operating_points(),
         check_vnwoodknot_manifest(),
         check_vsb_rarefirst_manifest(),
         check_vsb_clean_manifest(),
@@ -55,6 +56,14 @@ def check_required_artifacts() -> tuple[str, bool, str]:
         FRCNN / "provenance" / "runtime_preflight.json",
         TABLES / "SHA256SUMS",
         PROJECT_ROOT / "data" / "vsb_clean_manifest" / "tile_geometry_summary.json",
+        REVISION / "step02_thresholds.csv",
+        REVISION / "step18_val_chosen_table.csv",
+        REVISION / "step18_box_confusion.csv",
+        REVISION / "figures_final" / "fig2_detection_vs_threshold.pdf",
+        REVISION / "figures_final" / "fig5_scenario_img4982.pdf",
+        REVISION / "figures_final" / "fig6_clean_set_size.pdf",
+        REVISION / "figures_final" / "figB1_operational_selection.pdf",
+        REVISION / "figures_final" / "figS_inspected_images.pdf",
     )
     missing = [str(path.relative_to(PROJECT_ROOT)) for path in paths if not path.is_file()]
     return "required release artifacts", not missing, "all present" if not missing else ", ".join(missing)
@@ -109,7 +118,27 @@ def check_paper_values() -> tuple[str, bool, str]:
     deltas = [abs(float(value) - expected) for _, value, expected in targets]
     passed = all(delta <= 0.0007 for delta in deltas)
     detail = "; ".join(f"{name}={float(value):.3f}" for name, value, _ in targets)
-    return "key manuscript values", passed, detail
+    return "standard and earlier grid reference values", passed, detail
+
+
+def check_exact_operating_points() -> tuple[str, bool, str]:
+    rows = [row for row in read_csv(REVISION / "step02_thresholds.csv") if row["method"] == "exact"]
+    units = {"vnwoodknot": 75, "vsb_rarefirst": 996}
+    variants = ("baseline", "p1_clahe", "p2_illumination", "p3_unsharp",
+                "a1_crop", "a2_colorjitter", "p4_a4_combined")
+    expected = {(dataset, variant, seed, rule, epsilon)
+                for dataset in units for variant in variants for seed in ("42", "43", "44")
+                for rule in ("pooled", "per_model") for epsilon in ("0.0", "0.01", "0.02", "0.05")}
+    observed = {(r["dataset"], r["variant"], r["seed"], r["rule"], r["epsilon"]) for r in rows}
+    counts_ok = all(
+        int(r["test_N"]) == units.get(r["dataset"])
+        and 0 <= int(r["test_flagged"]) <= int(r["test_N"])
+        and abs(float(r["test_FP_rate"]) - int(r["test_flagged"]) / int(r["test_N"])) < 1e-12
+        and 0 <= int(r["validation_flags"]) <= int(r["allowed_validation_flags"])
+        for r in rows
+    )
+    return ("exact operating points", len(rows) == len(expected) and observed == expected and counts_ok,
+            f"{len(rows)}/{len(expected)} rows; count and rate checks {'pass' if counts_ok else 'fail'}")
 
 
 def check_vnwoodknot_manifest() -> tuple[str, bool, str]:
@@ -375,29 +404,14 @@ def read_jsonl(path: Path):
 
 def release_files() -> list[Path]:
     result = subprocess.run(
-        ["git", "ls-files"],
+        ["git", "ls-files", "-z"],
         cwd=PROJECT_ROOT,
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=True,
     )
-    names = {line.strip() for line in result.stdout.splitlines() if line.strip()}
-    extra_roots = (
-        PROJECT_ROOT / "scripts",
-        PROJECT_ROOT / "docs" / "RELEASE_NOTES.md",
-        TABLES,
-        PROJECT_ROOT / "results" / "_deprecated",
-    )
-    for root in extra_roots:
-        if root.is_file():
-            names.add(str(root.relative_to(PROJECT_ROOT)))
-            continue
-        if root.exists():
-            for dirpath, _, filenames in os.walk(root):
-                for filename in filenames:
-                    names.add(str((Path(dirpath) / filename).relative_to(PROJECT_ROOT)))
-    return [PROJECT_ROOT / name for name in sorted(names)]
+    return [PROJECT_ROOT / name for name in sorted(set(result.stdout.split("\0")) - {""})]
 
 
 if __name__ == "__main__":

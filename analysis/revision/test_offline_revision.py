@@ -2,14 +2,17 @@
 
 import unittest
 import random
+from pathlib import Path
 
 import numpy as np
 
 from analysis.revision.run_offline_revision import (
     DetectionMetrics,
+    ROOT,
     budget,
     cp,
     core,
+    public_path,
     select_maxima,
     sample_indices,
     DRAW_SEED,
@@ -17,6 +20,10 @@ from analysis.revision.run_offline_revision import (
 
 
 class OfflineRevisionTests(unittest.TestCase):
+    def test_report_paths_do_not_include_checkout_or_external_parent(self):
+        self.assertEqual(public_path(ROOT / "data" / "manifest.jsonl"), "data/manifest.jsonl")
+        self.assertEqual(public_path(Path("/private/input/predictions.json")), "predictions.json")
+
     def test_exact_threshold_excludes_boundary_in_original_float32_evaluator(self):
         conf = float(np.float32(.67))
         selection = select_maxima(np.array([conf, .2, 0]), 0, "exact")

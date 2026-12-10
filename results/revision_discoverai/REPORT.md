@@ -2,10 +2,10 @@
 
 ## Scope and regression
 
-Source manuscript: `/Users/ntkhanh/Downloads/Negative_Aware_DAI.pdf` (SHA-256 `d7fefa51e667089200eb99c0c072cb7c8db143e5e79038a2f93aa537039f7701`).
-Frozen generation: `/Users/ntkhanh/PycharmProjects/wood_defect_datacentric/revised/generations/access_r1_g2`. No training, inference, or source-result modification.
+Source manuscript: `Negative_Aware_DAI.pdf` (SHA-256 `d7fefa51e667089200eb99c0c072cb7c8db143e5e79038a2f93aa537039f7701`).
+Frozen generation: `revised/generations/access_r1_g2`. The analysis uses saved detections.
 Step 0 passed all reference checks. New per-class accounting uses the imported AP estimator and is validated against the imported full evaluator over all 19 original grid thresholds, every primary/deprecated canonical val/test export.
-The old Table 8 caption correlations reproduce when ranks are formed from the printed three-decimal AP values. In particular, the VSB .01 A1/P4 tie is created by rounding (rho .018); the unrounded old correlation is .035714. All NEW rank correlations use unrounded AP, with average ranks only for genuine ties.
+The old Table 8 caption correlations reproduce when ranks are formed from the printed three-decimal AP values. The VSB .01 A1/P4 tie is created by rounding (rho .018); the unrounded old correlation is .035714. The exact-threshold correlations use unrounded AP and average ranks for ties.
 The following replacement convention is pooled exact source/image-level selection. Grid01, original-grid05, and per-model results are explicitly separate in the CSVs.
 
 ## Table 7: all pooled strict cells (old grid05 -> exact)
@@ -260,12 +260,12 @@ Step05 matrices concern binary defect presence, not object-level localisation/cl
 
 VN pHash coverage: 1514/1514 used images; 1 cross-split candidates at Hamming<=8, including 0 clean-clean pairs; byte-identical pairs: 0. See step09. Similar wood texture can produce false candidate matches; visual/source-identity review is required before asserting physical-board leakage.
 Faster R-CNN: not run: artifacts missing.
-The existing manuscript epoch-shift and clean-image-ablation claims are outside this requested threshold analysis and were NOT silently certified or repaired by it.
+This threshold analysis does not assess checkpoint-epoch shifts or clean-image ablation.
 
 ## Reproduction
 
 `PYTHONDONTWRITEBYTECODE=1 python analysis/revision/run_offline_revision.py --manuscript /path/to/Negative_Aware_DAI.pdf`
-Runtime: Python 3.11.5, NumPy 1.26.3, SciPy 1.16.2; actual audit interpreter: `/opt/homebrew/opt/python@3.11/bin/python3.11`.
+Runtime: Python 3.11.5, NumPy 1.26.3, SciPy 1.16.2.
 Imported source: analysis.analyze_generation.evaluate_detection_payload / compute_ap_ultralytics_8460; analysis.offline_audit_analysis.unit_maxima; optional scripts.threshold_analysis.evaluate_prediction_set for Faster R-CNN. No bootstrap computation is called.
 
 ## Input integrity
@@ -277,7 +277,7 @@ Imported source: analysis.analyze_generation.evaluate_detection_payload / comput
 ## Step 11 - Balanced re-partition check and exact rank permutations
 
 RNG seed: **20261123**. Each dataset receives **2,000** random equal-size partitions using NumPy PCG64 in fixed order VSB then VN. One partition is shared by all 21 variant-seed pairs and all epsilons/rules in each draw. No predictions are regenerated.
-VSB: 1,992 strict-clean source IDs, n=m=996. VN: 150 clean image IDs, n=m=75. Scores are imported per-unit maxima, with VSB's three tiles grouped before partitioning. The actual manuscript partition is re-scored using the SAME exact rule as the reference distribution, not compared using its old coarse-grid threshold.
+VSB: 1,992 strict-clean source IDs, n=m=996. VN: 150 clean image IDs, n=m=75. Scores are imported per-unit maxima, with VSB's three tiles grouped before partitioning. The actual manuscript partition is re-scored using the same exact rule as the reference distribution, not compared using its old coarse-grid threshold.
 Files: `step11_repartition_summary.csv` (all model/variant/aggregate summaries), `step11_repartition_draws.csv` (32,000 dataset/rule/epsilon/draw rows with all 21 outcomes), and `step03_exact_permutation_pvalues.csv` (every Step 3 coefficient). Pair order is variants in step02 order, then seeds 42/43/44; envelope order is that seven-variant order.
 
 ### Theory and interpretation
@@ -420,7 +420,7 @@ All 5,040 permutations of the seven variant labels are enumerated. Average ranks
 
 ### Reproduction and integrity
 
-`PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step11_repartition_check.py --rng-seed 20261123`
+`python analysis/revision/step11_repartition_check.py --rng-seed 20261123`
 Run this after Steps 0-10; rerunning the earlier report generator replaces REPORT.md, so rerun Step 11 afterward to append this section again. Existing report content before this section is preserved byte-for-byte.
 90 input/code files were hashed before use and rechecked unchanged. No frozen export, existing Step 0-10 CSV, data, checkpoint, or provenance was modified.
 <!-- STEP11 REPARTITION END -->
@@ -496,7 +496,7 @@ This replaces the fixed-one-half analysis of Fig.6/Step7 for clean-set-size inte
 
 ### Reproduction and integrity
 
-`PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step12_clean_set_size.py`
+`python analysis/revision/step12_clean_set_size.py`
 20000 protocol checks passed: partition hashes match Step11 at every draw; all full-half outcomes and thresholds match Step11 for every epsilon/model. 90 input/code files were rechecked unchanged. Existing Step0-11 CSVs and all frozen data/provenance are untouched.
 A separate `--figure-only` mode regenerates the PDF/preview from the new CSV without re-running calculations or appending another report section.
 <!-- STEP12 CLEAN SET SIZE END -->

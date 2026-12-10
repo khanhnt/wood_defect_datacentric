@@ -2,6 +2,12 @@
 
 Generated only from saved detections, manifests and existing VN image pixels. No training or inference.
 
+For the split manuscript and supplement, see the [artifact map](../../docs/REVISION_MAP.md).
+The [final figure files](figures_final/) contain the three colour updates,
+the final clean-set-size layout, and the inspected-image supplement.
+The `step18_*.csv` files contain the added
+validation-selection table, box confusion, threshold setters, and alarm counts.
+
 - `step00_regression.csv`: Gate: original evaluator equivalence across all original grid points, Tables 7/8/9 regression, and tile-to-source threshold changes.
 - `step01_metric_definitions.csv`: Run and class rows: micro/macro recall, macro/class AP, and per-class AP bound. Includes both rules and all grids plus legacy tile selections.
 - `step02_thresholds.csv`: Every primary per-seed operating point: methods exact/grid01/grid05; pooled/per_model; eps=0/.01/.02/.05; CP intervals, micro/macro recall, macro AP, gaps and original binding counts.
@@ -15,8 +21,8 @@ Generated only from saved detections, manifests and existing VN image pixels. No
 - `step10_fasterrcnn.csv`: Conditional Faster R-CNN analysis, or explicit missing-artifact rows.
 
 `REPORT.md` maps original manuscript claims to replacement values and describes assumptions and limitations.
-Run: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/run_offline_revision.py --manuscript /Users/ntkhanh/Downloads/Negative_Aware_DAI.pdf`. Portable requirements: Python >=3.10, NumPy, SciPy, Pillow and the pdftotext executable. No torch/GPU dependency is used in Steps 0-9.
-Tests: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 -m unittest analysis.revision.test_offline_revision -v`.
+Run: `python analysis/revision/run_offline_revision.py --manuscript /path/to/manuscript.pdf`. Portable requirements: Python >=3.10, NumPy, SciPy, Pillow and the pdftotext executable. No torch/GPU dependency is used in Steps 0-9.
+Tests: `python -m unittest analysis.revision.test_offline_revision -v`.
 All confidence intervals are two-sided 95% Clopper-Pearson. Across-seed SD is descriptive run variation, not a binomial CI. Step07 95% ranges are subsampling percentiles, not bootstrap or confidence intervals.
 Exact thresholds use float32 nextafter above the (K+1)-th largest max. A threshold below the available export floor is displayed as <=0.001 (export floor), evaluated at 0.001, and marked censored. A zero image score means no detection at/above the export floor, not proven zero underlying model confidence.
 VSB clean units are source IDs from vsb_strict_clean only. All three tiles of each source stay together. No rare-first empty tile is used as a strict-clean unit.
@@ -33,7 +39,7 @@ AP definitions preserve the imported YOLO estimator and canonical ranked image p
 - `step11_repartition_draws.csv`: all 32,000 draw/rule/epsilon rows, retaining the 21 FP counts and thresholds as JSON arrays and seven envelope counts. Unit partitions are shared across all models.
 - `step03_exact_permutation_pvalues.csv`: all 24 Step 3 Spearman coefficients with exhaustive two-sided p-values over 5,040 index permutations, using average ranks.
 
-Reproduce: `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step11_repartition_check.py --rng-seed 20261123`. There are 2,000 balanced repartitions per dataset, in VSB-then-VN order, using one PCG64 stream.
+Reproduce: `python analysis/revision/step11_repartition_check.py --rng-seed 20261123`. There are 2,000 balanced repartitions per dataset, in VSB-then-VN order, using one PCG64 stream.
 
 Pooled rule means one threshold per variant shared by its three seeds, NOT one threshold shared across all 21 models. Original split percentiles use the same exact rule, not the historical 0.05 grid.
 
@@ -53,9 +59,9 @@ Do not read a 21-model average as 21 independent Bernoulli trials. Percentiles a
 
 Partition PCG64 seed 20261123 preserves Step11 exactly. A separate subsample PCG64 stream uses seed 20261212. One subset per size/partition is shared across models and epsilons; different sizes need not be nested.
 
-`theory_p_exceed_alpha` concerns latent Q~Beta(k,n+1-k), equivalently the lower tail of Beta(n+1-k,k) at 1-alpha. `theory_realised_p_exceed_alpha` is the beta-binomial reference for the ACTUALLY OBSERVED finite-batch event. They must not be conflated.
+`theory_p_exceed_alpha` concerns latent Q~Beta(k,n+1-k), equivalently the lower tail of Beta(n+1-k,k) at 1-alpha. `theory_realised_p_exceed_alpha` is the beta-binomial reference for the observed finite-batch event. They must not be conflated.
 
-Run `PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 analysis/revision/step12_clean_set_size.py` after Step11. Use `--figure-only` for plotting-only updates, or `--refresh-own-section` when updating this marked block. No training/inference. Existing report sections are preserved.
+Run `python analysis/revision/step12_clean_set_size.py` after Step11. Use `--figure-only` for plotting-only updates, or `--refresh-own-section` when updating this marked block. No training/inference. Existing report sections are preserved.
 <!-- STEP12 CLEAN SET SIZE END -->
 
 

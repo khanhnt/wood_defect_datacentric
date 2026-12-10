@@ -6,7 +6,7 @@ This is the exact command sequence for a fresh RTX 3090 24 GB Vast.ai instance.
 
 ```bash
 cd /workspace
-git clone <YOUR_GITHUB_REPO_URL> wood_defect_datacentric
+git clone https://github.com/khanhnt/wood_defect_datacentric.git
 cd /workspace/wood_defect_datacentric
 ```
 

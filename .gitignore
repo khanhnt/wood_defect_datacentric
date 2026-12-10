@@ -79,12 +79,15 @@ Thumbs.db
 !/results/revision_discoverai/figures_v2/
 /results/revision_discoverai/figures_v2/*
 !/results/revision_discoverai/figures_v2/*.pdf
+!/results/revision_discoverai/figures_final/
+/results/revision_discoverai/figures_final/*
+!/results/revision_discoverai/figures_final/*.pdf
 /*vised/
 /rebuilt/
 /figures_new/
 /figures_old_backup/
 /make_figures.py
-/docs/CLAUDE_INVENTORY_REPORT_*.md
+/docs/*_INVENTORY_REPORT_*.md
 /docs/DATA_RESTORE_AUDIT_*.md
 /docs/MATERIALIZATION_DIAGNOSIS_*.md
 /runs/
