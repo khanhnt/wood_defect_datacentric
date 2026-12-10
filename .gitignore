@@ -54,8 +54,6 @@ Thumbs.db
 !/results/tables/**
 !/results/figures/
 !/results/figures/**
-!/results/per_seed/
-!/results/per_seed/README.md
 !/results/_deprecated/
 !/results/_deprecated/README.md
 !/results/_deprecated/superseded_tables/
@@ -70,7 +68,6 @@ Thumbs.db
 !/results/revision_discoverai/REPORT.md
 !/results/revision_discoverai/LARGE_FILES.md
 !/results/revision_discoverai/step*_checks.md
-!/results/revision_discoverai/step16_ledger.md
 !/results/revision_discoverai/step*.csv
 !/results/revision_discoverai/step12_clean_set_size.pdf
 /results/revision_discoverai/step07_independent_batch.csv
@@ -90,6 +87,8 @@ Thumbs.db
 /docs/*_INVENTORY_REPORT_*.md
 /docs/DATA_RESTORE_AUDIT_*.md
 /docs/MATERIALIZATION_DIAGNOSIS_*.md
+/docs/dataset_audit.md
+/docs/negative_aware_evaluation.md
 /runs/
 /weights/
 /checkpoints/

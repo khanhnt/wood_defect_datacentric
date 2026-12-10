@@ -90,6 +90,11 @@ Use `python analysis/fasterrcnn_negative_aware.py --help` to bind the negative-a
 
 ## 6. Rebuild Datasets
 
+The [preprocessing](docs/preprocessing_variants.md) and
+[augmentation](docs/augmentation_variants.md) references describe the
+transforms. Offline training augmentation applies only to the training split.
+Full-image preprocessing also applies to validation and test.
+
 Obtain the raw public datasets first. Then materialize the canonical trees with split-consistent path resolution:
 
 ```bash
@@ -116,6 +121,11 @@ python scripts/materialize_yolo_from_manifest.py \
 The accepted canonical counts are VNWoodKnot `1059/226/229` and VSB rare-first `7679/977/972` for train/validation/test. Rebuild the VSB strict-clean set from the 1,992 defect-free source images with `analysis/vsb_negative_aware.py --prepare-only`; the released clean-tile manifest records all 5,976 actual tile origins.
 
 ## 7. Optional Training
+
+Use the [YOLOv8s runbook](RUNBOOK.md) for the full workflow, including the
+runtime and dataset gates, prediction export, and checksum verification.
+The [Faster R-CNN runbook](docs/FASTERRCNN_ROBUSTNESS_RUNBOOK.md) covers the
+separate robustness experiment.
 
 The final YOLOv8s generation contains 42 runs. Eighteen unaffected checkpoints were retained and 24 runs were executed with the corrected train-only augmentation protocol:
 

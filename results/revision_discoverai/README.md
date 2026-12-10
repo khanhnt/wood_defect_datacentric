@@ -8,6 +8,11 @@ the final clean-set-size layout, and the inspected-image supplement.
 The `step18_*.csv` files contain the added
 validation-selection table, box confusion, threshold setters, and alarm counts.
 
+The historical [manuscript ledger](step16_ledger.csv) refers to the earlier
+submitted TeX (SHA-256
+`b3d2c2ddf31c2e4592cbe53d9fad367432710dcd550815da64387872304607ae`), not
+the current manuscript's line numbers.
+
 - `step00_regression.csv`: Gate: original evaluator equivalence across all original grid points, Tables 7/8/9 regression, and tile-to-source threshold changes.
 - `step01_metric_definitions.csv`: Run and class rows: micro/macro recall, macro/class AP, and per-class AP bound. Includes both rules and all grids plus legacy tile selections.
 - `step02_thresholds.csv`: Every primary per-seed operating point: methods exact/grid01/grid05; pooled/per_model; eps=0/.01/.02/.05; CP intervals, micro/macro recall, macro AP, gaps and original binding counts.

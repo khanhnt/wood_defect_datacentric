@@ -41,7 +41,7 @@ and checkpoint digests.
 G2 and G3 are the frozen primary YOLOv8s and Faster R-CNN generations,
 respectively. G2 also carries a separate deprecated checkpoint-audit namespace.
 See [the detailed report](../results/revision_discoverai/REPORT.md) and
-[the manuscript reconciliation](../results/revision_discoverai/step16_ledger.md)
+[the historical manuscript ledger](../results/revision_discoverai/step16_ledger.csv)
 for migration from the old 0.05-grid results to exact thresholds.
 
 ## Release verification
